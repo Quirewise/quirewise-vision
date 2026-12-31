@@ -23,11 +23,11 @@ unsigned int qwv_version_number(void) {
                           QUIREWISE_VISION_VERSION_PATCH);
 }
 
-const char *qwv_version_string(void) {
+const char *qwvis_version_string(void) {
     return QUIREWISE_VISION_VERSION_STRING;
 }
 
-uint32_t qwv_abi_version(void) {
+uint32_t qwvis_abi_version(void) {
     return QUIREWISE_VISION_ABI_VERSION;
 }
 

@@ -2,6 +2,10 @@
 
 ## 0.1.0 - confidence boundaries and safety fixes
 
+- Before the first public release, renamed the public version helpers to
+  `qwvis_version_string` and `qwvis_abi_version` so Vision can coexist in one
+  link unit with the PDF SDK's `qwv_*` library. ABI 1, the other 41 public
+  symbols and all behavior are unchanged.
 - Added `docs/CAPABILITY-MATRIX.md` (capability matrix, synthetic sample
   matrix, error/tolerance matrix, validation status and the real-capture
   validation gap) and `docs/ERROR-MATRIX.md` (status codes, diagnostics,

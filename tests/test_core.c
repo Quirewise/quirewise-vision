@@ -12,8 +12,8 @@ static void test_version_defaults(void) {
     QwvSkewParams sp;
     QwvDewarpParams dp;
     CHECK(qwv_version_number() == 100u, "version number");
-    CHECK(strcmp(qwv_version_string(), "0.1.0") == 0, "version string");
-    CHECK(qwv_abi_version() == 1u, "abi 1");
+    CHECK(strcmp(qwvis_version_string(), "0.1.0") == 0, "version string");
+    CHECK(qwvis_abi_version() == 1u, "abi 1");
     CHECK(strcmp(qwv_detection_state_name(QWV_DETECTION_FOUND), "FOUND") == 0, "state name");
     CHECK(strcmp(qwv_operation_name(QWV_OP_DOCUMENT_QUAD), "DOCUMENT_QUAD") == 0, "op name");
     CHECK(strcmp(qwv_diagnostic_code_name(QWV_DIAG_BUDGET), "BUDGET") == 0, "diag code name");

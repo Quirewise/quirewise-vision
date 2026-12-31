@@ -31,6 +31,11 @@ cmake --install build --prefix /some/empty/prefix
 | Document analysis | `qwv_detect_document_quad`, `qwv_estimate_skew`, `qwv_detect_split`, `qwv_detect_blank`, `qwv_detect_black_border`, `qwv_assess_sharpness`, `qwv_assess_illumination`, `qwv_estimate_dewarp` |
 | Core | version/ABI/name/diagnostic helpers, `qwv_*_params_init`, `qwv_workspace_required` |
 
+The two version helpers use the distinct symbols `qwvis_version_string` and
+`qwvis_abi_version`, so Vision can be linked in the same process as the PDF
+SDK's `qwv_*` library without duplicate symbols. All other public Vision
+symbols keep the `qwv_` prefix.
+
 Full types, formulas, coordinate/sorting conventions and limitations are the normative contract in [include/quirewise/vision/vision.h](../include/quirewise/vision/vision.h) and [docs/API.md](docs/API.md); default thresholds, confidence formulas and the mandatory "apply only on FOUND" gate for Image/PDF scan pipelines are in [docs/THRESHOLDS.md](docs/THRESHOLDS.md); capability/sample/error matrices are in [docs/CAPABILITY-MATRIX.md](docs/CAPABILITY-MATRIX.md) and [docs/ERROR-MATRIX.md](docs/ERROR-MATRIX.md); limits/gaps are in [docs/LIMITS-AND-GAPS.md](docs/LIMITS-AND-GAPS.md).
 
 ## Reuse and boundaries
