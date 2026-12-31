@@ -27,7 +27,7 @@ int main(void) {
     double shifts[W];
     uint32_t i;
     qwv_diagnostic_init(&d);
-    CHECK(qwv_version_number() == 100u && qwv_abi_version() == 1u, "version/ABI");
+    CHECK(qwv_version_number() == 100u && qwvis_abi_version() == 1u, "version/ABI");
     for (i = 0; i < W * H; ++i) img[i] = 255u;
     for (i = 0; i < 64u; ++i) img[(size_t)(i / 8u + 4u) * W + (i % 8u) + 4u] = 0u;
     CHECK(qwimg_view_init(&v, img, W, H, 1u, QWI_TYPE_U8, QWI_ALPHA_NONE, 0u) == QWI_OK, "view");
@@ -47,7 +47,7 @@ int main(void) {
     CHECK(br.state != QWV_DETECTION_FOUND || br.is_blank == 0, "page not blank");
     CHECK(qwv_estimate_dewarp(&v, NULL, shifts, W, &dr, NULL, &d) == QWV_OK, "dewarp estimation");
     if (failures) { fprintf(stderr, "vision C consumer: %d failure(s)\n", failures); return 1; }
-    printf("quirewise-vision C consumer: %s abi=%u\n", qwv_version_string(), (unsigned)qwv_abi_version());
+    printf("quirewise-vision C consumer: %s abi=%u\n", qwvis_version_string(), (unsigned)qwvis_abi_version());
     printf("vision C consumer passed\n");
     return 0;
 }

@@ -425,8 +425,8 @@ typedef struct QwvContentRegionResult {
 
 /* Version, ABI, names and diagnostics. */
 QWV_API unsigned int qwv_version_number(void);
-QWV_API const char *qwv_version_string(void);
-QWV_API uint32_t qwv_abi_version(void);
+QWV_API const char *qwvis_version_string(void);
+QWV_API uint32_t qwvis_abi_version(void);
 QWV_API const char *qwv_diagnostic_code_name(QwvDiagnosticCode code);
 QWV_API const char *qwv_operation_name(QwvOperation operation);
 QWV_API const char *qwv_detection_state_name(QwvDetectionState state);

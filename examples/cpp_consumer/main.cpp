@@ -22,8 +22,8 @@ int main() {
     const std::size_t col = W / 2 - 1;
     if (std::fabs(static_cast<double>(gx[col]) - 0.5) > 1e-5) ok = false;
     if (!ok) return 3;
-    std::cout << "quirewise-vision C++ consumer: " << qwv_version_string()
-              << " abi=" << qwv_abi_version() << "\n";
+    std::cout << "quirewise-vision C++ consumer: " << qwvis_version_string()
+              << " abi=" << qwvis_abi_version() << "\n";
     std::cout << "vision C++ consumer passed\n";
     return 0;
 }
