@@ -9,7 +9,14 @@ option(QUIREWISE_VISION_BUILD_SHARED "Build quirewise_vision as a shared library
 option(QUIREWISE_VISION_BUILD_EXAMPLES "Build in-tree example executables" ON)
 option(QUIREWISE_VISION_BUILD_BENCH "Build the vision benchmark tool" ON)
 
-find_package(QuirewiseImgproc 0.1 CONFIG REQUIRED)
+if(NOT TARGET Quirewise::Imgproc)
+    if(QUIREWISE_IMGPROC_SOURCE_DIR)
+        add_subdirectory("${QUIREWISE_IMGPROC_SOURCE_DIR}"
+                         "${CMAKE_CURRENT_BINARY_DIR}/quirewise-imgproc")
+    else()
+        find_package(QuirewiseImgproc 0.1 CONFIG REQUIRED)
+    endif()
+endif()
 
 set(QWV_LIBRARY_TYPE STATIC)
 if(QUIREWISE_VISION_BUILD_SHARED)
